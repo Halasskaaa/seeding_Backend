@@ -25,6 +25,17 @@ async function main() {
                 {name:'Hús'}
             ]
         })
+        for (let i = 0; i < 50; i++) {
+            await db.product.create({
+                data: {
+                    name: 'Product #' + i,
+                    price: Math.floor(Math.random() * 10000 + 1000),
+                    saleStart: new Date(),
+                    allergy: 'None',
+                    categoryId: 1
+                }
+            })
+        }
     } finally {
         db.$disconnect();
     }
