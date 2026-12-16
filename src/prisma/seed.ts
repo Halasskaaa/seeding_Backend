@@ -1,8 +1,11 @@
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import 'dotenv/config';
-import { PrismaClient } from '../generated/prisma/client.js';
- 
- 
+import { AllergyType, PrismaClient } from '../generated/prisma/client.js';
+// import { faker } from '@faker-js/faker';
+import { Faker, hu } from '@faker-js/faker';
+
+const faker = new Faker({locale: hu})
+
 const adapter = new PrismaMariaDb({
     host: process.env.DATABASE_HOST,
     user: process.env.DATABASE_USER,
@@ -25,14 +28,14 @@ async function main() {
                 {name:'Hús'}
             ]
         })
-        for (let i = 0; i < 50; i++) {
+        for (let i = 0; i < 500; i++) {
             await db.product.create({
                 data: {
-                    name: 'Product #' + i,
-                    price: Math.floor(Math.random() * 10000 + 1000),
-                    saleStart: new Date(),
-                    allergy: 'None',
-                    categoryId: 1
+                    name: faker.commerce.product(),
+                    price: faker.number.int({min:2000, max: 30000, multipleOf:500}),
+                    saleStart: faker.date.soon(),
+                    allergy: faker.helpers.enumValue(AllergyType),
+                    categoryId: faker.number.int({min:1, max:5})
                 }
             })
         }
